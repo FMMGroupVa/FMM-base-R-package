@@ -110,4 +110,13 @@ test_that("FMM fit in limit parameter values simulated data.",{
   expect_s4_class(tmpDataFit2, "FMM")
 })
 
+test_that("show method is registered and displays FMM summary without unlocking namespace.", {
+  expect_true(methods::hasMethod("show", "FMM"))
+  mouseGeneExpFit <- fitFMM(mouseGeneExp, nback = 2)
+  out <- paste(capture.output(methods::show(mouseGeneExpFit)), collapse = "\n")
+  expect_match(out, "FMM model with 2 components")
+  expect_match(out, "Coefficients:")
+  expect_match(out, "R-squared:")
+})
+
 

@@ -135,46 +135,42 @@ setMethod("resid", "FMM", function(object,...) {
   return(res)
 })
 
-addShowMethod<-function(){
-  rlang::env_unlock(env = asNamespace('FMM'))
-  rlang::env_binding_unlock(env = asNamespace('FMM'))
-  setMethod("show", signature(object="FMM"),function(object) {
-    #
-    # Checks
-    if(!is(object, "FMM")){stop("Object must be of class 'FMM'")}
+# ------------------------------------------------------------------------------
+# show method for S4 class FMM
+#
+setMethod("show", signature(object="FMM"),function(object) {
+  #
+  # Checks
+  if(!is(object, "FMM")){stop("Object must be of class 'FMM'")}
 
-    text<-""
+  text<-""
 
-    x <- object
-    nComp <- max(c(length(getAlpha(x)),length(getBeta(x)),length(getOmega(x))),na.rm = TRUE)
+  x <- object
+  nComp <- max(c(length(getAlpha(x)),length(getBeta(x)),length(getOmega(x))),na.rm = TRUE)
 
-    # Title:
-    cat("\nTitle:\n", "FMM model with ", nComp, " components", "\n", sep = "")
+  # Title:
+  cat("\nTitle:\n", "FMM model with ", nComp, " components", "\n", sep = "")
 
-    # Coefficients:
-    if (!is.null(getM(x)) & !is.null(getA(x)) & !is.null(getAlpha(x)) & !is.null(getBeta(x)) & !is.null(getOmega(x))) {
-      coef.list <- coef(x)
-      cat("\nCoefficients:\n")
-      cat(paste("M (Intercept): ", round(coef.list$M, digits = 4),"\n", sep=""))
-      print(round(coef.list$wave, digits = 4))
-      cat("\n")
+  # Coefficients:
+  if (!is.null(getM(x)) & !is.null(getA(x)) & !is.null(getAlpha(x)) & !is.null(getBeta(x)) & !is.null(getOmega(x))) {
+    coef.list <- coef(x)
+    cat("\nCoefficients:\n")
+    cat(paste("M (Intercept): ", round(coef.list$M, digits = 4),"\n", sep=""))
+    print(round(coef.list$wave, digits = 4))
+    cat("\n")
+  }
+
+  # R-squared:
+  R.sq <- NULL
+  if (!is.null(getR2(x))){
+    R.sq <- getR2(x)
+    if(nComp > 1){
+      R.sq <- c(R.sq,sum(getR2(x)))
+      names(R.sq) <- c(paste("Wave",1:nComp,sep=" "),"Total")
     }
+    cat("\nR-squared:\n")
+    print(round(R.sq, digits = 4))
+    cat("\n")
+  }
 
-    # R-squared:
-    R.sq <- NULL
-    if (!is.null(getR2(x))){
-      R.sq <- getR2(x)
-      if(nComp > 1){
-        R.sq <- c(R.sq,sum(getR2(x)))
-        names(R.sq) <- c(paste("Wave",1:nComp,sep=" "),"Total")
-      }
-      cat("\nR-squared:\n")
-      print(round(R.sq, digits = 4))
-      cat("\n")
-    }
-
-  })
-
-  rlang::env_binding_lock(env = asNamespace('FMM'))
-  rlang::env_lock(asNamespace('FMM'))
-}
+})

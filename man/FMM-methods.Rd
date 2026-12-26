@@ -5,10 +5,12 @@
 \alias{coef}
 \alias{fitted}
 \alias{resid}
+\alias{show}
 \alias{summary,FMM-method}
 \alias{coef,FMM-method}
 \alias{fitted,FMM-method}
 \alias{resid,FMM-method}
+\alias{show,FMM-method}
 
 \title{Methods for objects of class \code{'FMM'}}
 
@@ -19,7 +21,8 @@
     \code{coef}    \tab coef method for S4 class \code{'FMM'}, \cr
     \code{summary} \tab summary method for S4 class \code{'FMM'}, \cr
     \code{fitted}  \tab fitted method for S4 class \code{'FMM'}, \cr
-    \code{resid}   \tab resid method for S4 class \code{'FMM'}.}
+    \code{resid}   \tab resid method for S4 class \code{'FMM'}, \cr
+    \code{show}    \tab show method for S4 class \code{'FMM'}.}
 }
 
 \usage{
@@ -34,6 +37,9 @@ fitted(object,...)
 
 ## S4 resid method for signature 'FMM'
 resid(object,...)
+
+## S4 show method for signature 'FMM'
+\S4method{show}{FMM}(object)
 
 }
 
@@ -71,6 +77,8 @@ resid(object,...)
 
   \item{The function \code{resid()} returns a numeric \code{vector} with residuals of the model.
         }
+
+  \item{The function \code{show()} displays basic information about an \code{'FMM'} object.}
 
 
      }

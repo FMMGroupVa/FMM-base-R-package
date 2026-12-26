@@ -196,9 +196,6 @@ fitFMM <- function(vData, nPeriods = 1, timePoints = NULL,
   # 7. Check for invalid or extreme solutions
   checkSolution(fittedFMM = fittedFMM, omegaMin = omegaMin, omegaMax = omegaMax)
 
-  # "Hack" to add show method without hindering paralellized procedure
-  addShowMethod()
-
   return(fittedFMM)
 }
 
