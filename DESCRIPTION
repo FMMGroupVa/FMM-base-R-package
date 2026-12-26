@@ -12,7 +12,6 @@ LazyData: true
 Depends: R (>= 3.5)
 Imports: 
     methods,
-    rlang,
     gsignal,
     foreach,
     iterators,
